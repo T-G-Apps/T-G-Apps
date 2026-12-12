@@ -186,5 +186,6 @@
   "Three-suit mahjong": "3種類の数牌だけの麻雀",
   "Only dots, bamboo and characters, with no chows. Choose a void suit at the start and get rid of it to win.": "筒子・索子・萬子のみでチーはありません。最初に欠ける色を選び、それを手放して上がります。",
   "Tile-matching solitaire": "牌を合わせるソリティア",
-  "Match free tiles in pairs to clear the turtle, pyramid or fortress layout. Undo or shuffle when you are stuck.": "空いている牌を2枚ずつ合わせて、亀・ピラミッド・要塞の配置を片付けます。手詰まりなら戻すかシャッフルします。"
+  "Match free tiles in pairs to clear the turtle, pyramid or fortress layout. Undo or shuffle when you are stuck.": "空いている牌を2枚ずつ合わせて、亀・ピラミッド・要塞の配置を片付けます。手詰まりなら戻すかシャッフルします。",
+  "Catalog": "カタログ"
 }
