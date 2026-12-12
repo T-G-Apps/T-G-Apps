@@ -73,6 +73,7 @@ APPS = {
 # KEY -> (title, {English label: what its button does}). A game's button
 # shows that game below the menu (data-game); the Back button goes to the
 # app's main menu (data-back: the app section's id).
+# (The apps label that button Exit.)
 SUBMENUS = {
     "rummy": ("Rummy", {
         "Rummy": 'data-game="rummy"',
@@ -80,7 +81,7 @@ SUBMENUS = {
         "Rummy 500": 'data-game="rummy_500"',
         "Contract Rummy": 'data-game="contract_rummy"',
         "Indian Rummy": 'data-game="indian_rummy"',
-        "Back to House of Cards": 'data-back="house-of-cards"',
+        "Exit": 'data-back="house-of-cards"',
     }),
     "dominoes": ("Dominoes", {
         "42": 'data-game="domino_42"',
@@ -89,7 +90,7 @@ SUBMENUS = {
         "Mexican Train": 'data-game="domino_mexican_train"',
         "All Fives": 'data-game="domino_all_fives"',
         "Bergen": 'data-game="domino_bergen"',
-        "Back to Boneyard": 'data-back="boneyard"',
+        "Exit": 'data-back="boneyard"',
     }),
     "mahjong": ("Mahjong", {
         "Hong Kong": 'data-game="mahjong_hong_kong"',
@@ -98,7 +99,7 @@ SUBMENUS = {
         "Taiwanese": 'data-game="mahjong_taiwan"',
         "Sichuan": 'data-game="mahjong_sichuan"',
         "Solitaire": 'data-game="mahjong_solitaire"',
-        "Back to Boneyard": 'data-back="boneyard"',
+        "Exit": 'data-back="boneyard"',
     }),
 }
 
