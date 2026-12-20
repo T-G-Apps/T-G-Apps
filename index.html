@@ -181,6 +181,11 @@
     .play-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; margin-top: 14px; }
     .gold-button, .ghost-button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid #D4AF37; border-radius: 9px; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
     .gold-button { color: #000000; background: #D4AF37; }
+    .ad-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .88); }
+    .ad-modal[hidden] { display: none; }
+    .show-ad-box { position: relative; height: min(92vh, calc((100vw - 32px) * 16 / 9)); aspect-ratio: 9 / 16; }
+    .show-ad-box video { display: block; width: 100%; height: 100%; border-radius: 12px; background: #000000; }
+    .ad-close { position: absolute; top: 8px; right: 8px; z-index: 2; width: 44px; height: 44px; border: 1px solid #D4AF37; border-radius: 50%; color: #000000; background: #D4AF37; font: inherit; font-size: 26px; font-weight: 700; line-height: 1; cursor: pointer; }
     .ghost-button { color: #000000; background: #D4AF37; }
     .gold-button:hover, .ghost-button:hover { background: #e2c25a; }
     .language-button { gap: 8px; min-width: 13.5em; }
@@ -414,6 +419,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/21.mp4" data-ad="21">Show Ad</a></div>
     </section>
 
     <section class="card" id="texas-holdem">
@@ -430,6 +436,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/holdem.mp4" data-ad="holdem">Show Ad</a></div>
     </section>
 
     <section class="card" id="seven-card-draw">
@@ -446,6 +453,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/7_card_draw.mp4" data-ad="7_card_draw">Show Ad</a></div>
     </section>
 
     <section class="card" id="seven-card-stud">
@@ -462,6 +470,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/7_card_stud.mp4" data-ad="7_card_stud">Show Ad</a></div>
     </section>
 
     <section class="card" id="five-card-draw">
@@ -478,6 +487,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/5_card_draw.mp4" data-ad="5_card_draw">Show Ad</a></div>
     </section>
 
     <section class="card" id="baccarat">
@@ -494,6 +504,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/baccarat.mp4" data-ad="baccarat">Show Ad</a></div>
     </section>
 
     <section class="card" id="let-it-ride">
@@ -510,6 +521,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/let_it_ride.mp4" data-ad="let_it_ride">Show Ad</a></div>
     </section>
 
     <section class="card" id="caribbean-stud">
@@ -526,6 +538,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
+      <div class="play-actions"><a class="gold-button show-ad" href="ads/caribbean_stud.mp4" data-ad="caribbean_stud">Show Ad</a></div>
     </section>
 
     <h2 class="section-title" id="house-of-cards">T-G-Apps House of Cards</h2>
@@ -573,7 +586,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_hearts.html">Play Hearts Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_hearts.html">Play Hearts Online</a><a class="gold-button show-ad" href="ads/hearts.mp4" data-ad="hearts">Show Ad</a></div>
     </section>
 
     <section class="card" id="spades">
@@ -590,7 +603,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_spades.html">Play Spades Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_spades.html">Play Spades Online</a><a class="gold-button show-ad" href="ads/spades.mp4" data-ad="spades">Show Ad</a></div>
     </section>
 
     <section class="card" id="euchre">
@@ -607,7 +620,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_euchre.html">Play Euchre Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_euchre.html">Play Euchre Online</a><a class="gold-button show-ad" href="ads/euchre.mp4" data-ad="euchre">Show Ad</a></div>
     </section>
 
         <section class="card" id="bridge">
@@ -624,7 +637,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_bridge.html">Play Bridge Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_bridge.html">Play Bridge Online</a><a class="gold-button show-ad" href="ads/bridge.mp4" data-ad="bridge">Show Ad</a></div>
     </section>
 
     <section class="card" id="rummy">
@@ -660,7 +673,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_rummy_game.html">Play Rummy Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_rummy_game.html">Play Rummy Online</a><a class="gold-button show-ad" href="ads/rummy.mp4" data-ad="rummy">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="gin_rummy">
         <h4 class="shots-title">Gin Rummy</h4>
@@ -674,7 +687,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_gin_rummy.html">Play Gin Rummy Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_gin_rummy.html">Play Gin Rummy Online</a><a class="gold-button show-ad" href="ads/gin_rummy.mp4" data-ad="gin_rummy">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="rummy_500">
         <h4 class="shots-title">Rummy 500</h4>
@@ -688,7 +701,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_rummy_500.html">Play Rummy 500 Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_rummy_500.html">Play Rummy 500 Online</a><a class="gold-button show-ad" href="ads/rummy_500.mp4" data-ad="rummy_500">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="contract_rummy">
         <h4 class="shots-title">Contract Rummy</h4>
@@ -702,7 +715,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_contract_rummy.html">Play Contract Rummy Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_contract_rummy.html">Play Contract Rummy Online</a><a class="gold-button show-ad" href="ads/contract_rummy.mp4" data-ad="contract_rummy">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="indian_rummy">
         <h4 class="shots-title">Indian Rummy</h4>
@@ -716,7 +729,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_indian_rummy.html">Play Indian Rummy Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_indian_rummy.html">Play Indian Rummy Online</a><a class="gold-button show-ad" href="ads/indian_rummy.mp4" data-ad="indian_rummy">Show Ad</a></div>
       </div>
     </section>
 
@@ -734,7 +747,7 @@
           <figcaption>Showdown</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_cribbage.html">Play Cribbage Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_cribbage.html">Play Cribbage Online</a><a class="gold-button show-ad" href="ads/cribbage.mp4" data-ad="cribbage">Show Ad</a></div>
     </section>
 
     <section class="card" id="pinochle">
@@ -751,7 +764,7 @@
           <figcaption>Hand recap</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_pinochle.html">Play Pinochle Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_pinochle.html">Play Pinochle Online</a><a class="gold-button show-ad" href="ads/pinochle.mp4" data-ad="pinochle">Show Ad</a></div>
     </section>
 
     <section class="card" id="canasta">
@@ -768,7 +781,7 @@
           <figcaption>Hand recap</figcaption>
         </figure>
       </div>
-    <div class="play-actions"><a class="gold-button" href="play_tgapps_canasta.html">Play Canasta Online</a></div>
+    <div class="play-actions"><a class="gold-button" href="play_tgapps_canasta.html">Play Canasta Online</a><a class="gold-button show-ad" href="ads/canasta.mp4" data-ad="canasta">Show Ad</a></div>
     </section>
 
 <h2 class="section-title" id="boneyard">T-G-Apps Boneyard</h2>
@@ -828,7 +841,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_yz.html">Play YZ Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_yz.html">Play YZ Online</a><a class="gold-button show-ad" href="ads/yz.mp4" data-ad="yz">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="farkle">
         <h4 class="shots-title" id="farkle">Farkle</h4>
@@ -844,7 +857,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_farkle.html">Play Farkle Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_farkle.html">Play Farkle Online</a><a class="gold-button show-ad" href="ads/farkle.mp4" data-ad="farkle">Show Ad</a></div>
       </div>
     </section>
 
@@ -884,7 +897,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_42.html">Play 42 Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_42.html">Play 42 Online</a><a class="gold-button show-ad" href="ads/domino_42.mp4" data-ad="domino_42">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="domino_block">
         <h4 class="shots-title" id="domino_block">Block</h4>
@@ -900,7 +913,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_block.html">Play Block Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_block.html">Play Block Online</a><a class="gold-button show-ad" href="ads/domino_block.mp4" data-ad="domino_block">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="domino_draw">
         <h4 class="shots-title" id="domino_draw">Draw</h4>
@@ -916,7 +929,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_draw.html">Play Draw Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_draw.html">Play Draw Online</a><a class="gold-button show-ad" href="ads/domino_draw.mp4" data-ad="domino_draw">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="domino_mexican_train">
         <h4 class="shots-title" id="domino_mexican_train">Mexican Train</h4>
@@ -932,7 +945,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_mexican_train.html">Play Mexican Train Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_mexican_train.html">Play Mexican Train Online</a><a class="gold-button show-ad" href="ads/domino_mexican_train.mp4" data-ad="domino_mexican_train">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="domino_all_fives">
         <h4 class="shots-title" id="domino_all_fives">All Fives</h4>
@@ -948,7 +961,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_all_fives.html">Play All Fives Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_all_fives.html">Play All Fives Online</a><a class="gold-button show-ad" href="ads/domino_all_fives.mp4" data-ad="domino_all_fives">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="domino_bergen">
         <h4 class="shots-title" id="domino_bergen">Bergen</h4>
@@ -964,7 +977,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_bergen.html">Play Bergen Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_domino_bergen.html">Play Bergen Online</a><a class="gold-button show-ad" href="ads/domino_bergen.mp4" data-ad="domino_bergen">Show Ad</a></div>
       </div>
     </section>
 
@@ -1004,7 +1017,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_hong_kong.html">Play Hong Kong Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_hong_kong.html">Play Hong Kong Online</a><a class="gold-button show-ad" href="ads/mahjong_hong_kong.mp4" data-ad="mahjong_hong_kong">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="mahjong_riichi">
         <h4 class="shots-title" id="mahjong_riichi">Riichi</h4>
@@ -1020,7 +1033,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_riichi.html">Play Riichi Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_riichi.html">Play Riichi Online</a><a class="gold-button show-ad" href="ads/mahjong_riichi.mp4" data-ad="mahjong_riichi">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="mahjong_mcr">
         <h4 class="shots-title" id="mahjong_mcr">Chinese Official</h4>
@@ -1036,7 +1049,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_mcr.html">Play Chinese Official Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_mcr.html">Play Chinese Official Online</a><a class="gold-button show-ad" href="ads/mahjong_mcr.mp4" data-ad="mahjong_mcr">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="mahjong_taiwan">
         <h4 class="shots-title" id="mahjong_taiwan">Taiwanese</h4>
@@ -1052,7 +1065,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_taiwan.html">Play Taiwanese Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_taiwan.html">Play Taiwanese Online</a><a class="gold-button show-ad" href="ads/mahjong_taiwan.mp4" data-ad="mahjong_taiwan">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="mahjong_sichuan">
         <h4 class="shots-title" id="mahjong_sichuan">Sichuan</h4>
@@ -1068,7 +1081,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_sichuan.html">Play Sichuan Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_sichuan.html">Play Sichuan Online</a><a class="gold-button show-ad" href="ads/mahjong_sichuan.mp4" data-ad="mahjong_sichuan">Show Ad</a></div>
       </div>
       <div class="menu-game" data-menu-game="mahjong_solitaire">
         <h4 class="shots-title" id="mahjong_solitaire">Solitaire</h4>
@@ -1084,7 +1097,7 @@
             <figcaption>Showdown</figcaption>
           </figure>
         </div>
-        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_solitaire.html">Play Solitaire Online</a></div>
+        <div class="play-actions"><a class="gold-button" href="play_tgapps_mahjong_solitaire.html">Play Solitaire Online</a><a class="gold-button show-ad" href="ads/mahjong_solitaire.mp4" data-ad="mahjong_solitaire">Show Ad</a></div>
       </div>
     </section>
 
@@ -1525,5 +1538,39 @@
     if (startKey) playAppIntro(startKey);
   })();
 </script>
+  <div class="ad-modal" id="adModal" hidden role="dialog" aria-modal="true" aria-label="Show Ad">
+    <div class="show-ad-box">
+      <button type="button" class="ad-close" id="adClose" aria-label="Close">&times;</button>
+      <video id="adVideo" controls playsinline preload="none"></video>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('adModal');
+      const video = document.getElementById('adVideo');
+      const closeButton = document.getElementById('adClose');
+      let paused = [];
+      function openAd(href) {
+        paused = Array.from(document.querySelectorAll('audio, video')).filter(function (media) { return media !== video && !media.paused; });
+        paused.forEach(function (media) { media.pause(); });
+        video.src = href; modal.hidden = false; document.body.style.overflow = 'hidden';
+        const playing = video.play(); if (playing) playing.catch(function () {});
+        closeButton.focus();
+      }
+      function closeAd() {
+        if (modal.hidden) return;
+        video.pause(); video.removeAttribute('src'); video.load(); modal.hidden = true; document.body.style.overflow = '';
+        paused.forEach(function (media) { if (media.tagName === 'AUDIO') { const p = media.play(); if (p) p.catch(function () {}); } }); paused = [];
+      }
+      document.addEventListener('click', function (event) {
+        const link = event.target.closest('a.show-ad');
+        if (link) { event.preventDefault(); openAd(link.getAttribute('href')); return; }
+        if (event.target === modal) closeAd();
+      });
+      closeButton.addEventListener('click', closeAd);
+      document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeAd(); });
+      video.addEventListener('ended', closeAd);
+    })();
+  </script>
 </body>
 </html>
