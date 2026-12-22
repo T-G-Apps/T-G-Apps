@@ -7,7 +7,7 @@
 // scenes go over them: videos/screens/<language>/<game>_<scene>.webp.
 (function () {
   const TEXT_VERSION = '3';
-  const PICTURE_VERSION = '2';
+  const PICTURE_VERSION = '3';
   const VOICE_VERSION = '1';
   const modal = document.getElementById('trailerModal');
   const box = document.getElementById('trailerBox');
