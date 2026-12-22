@@ -183,7 +183,7 @@
     .gold-button { color: #000000; background: #D4AF37; }
     .trailer-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .88); }
     .trailer-modal[hidden] { display: none; }
-    .trailer-box { position: relative; height: min(92vh, calc((100vw - 32px) * 16 / 9)); width: calc(min(92vh, calc((100vw - 32px) * 16 / 9)) * 9 / 16); }
+    .trailer-box { position: relative; height: min(92vh, calc(100vh - 80px), calc((100vw - 32px) * 16 / 9)); width: calc(min(92vh, calc(100vh - 80px), calc((100vw - 32px) * 16 / 9)) * 9 / 16); }
     .trailer-box video { display: block; width: 100%; height: 100%; border-radius: 12px; background: #000000; cursor: pointer; }
     /* The words over a video (trailer_player.js), in a 1080 x 1920 frame scaled to the box. */
     @font-face { font-family: TrailerChalk; src: url("shared/packages/tgapps_game_hints/assets/fonts/Schoolbell.ttf"); font-display: swap; }
@@ -211,6 +211,18 @@
     .trailer-card { white-space: nowrap; }
     .trailer-red { color: #FF6B6B; }
     .trailer-call { text-shadow: 0 3px 6px rgba(0, 0, 0, .5); }
+    .trailer-stage img { position: absolute; display: block; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+    .trailer-stage .trailer-phone { box-sizing: border-box; border-radius: 52px; background: #0C0C10; box-shadow: 0 0 0 5px #F0C860, 0 14px 32px rgba(0, 0, 0, .7); overflow: hidden; }
+    .trailer-phone { position: absolute; }
+    .trailer-phone::after { content: ""; position: absolute; inset: 0; border: 12px solid #0C0C10; border-radius: 52px; box-shadow: inset 0 0 0 12px #0C0C10; }
+    .trailer-phone img { left: 12px; top: 12px; width: 640px; height: 1252px; transform-origin: 50% 60%; }
+    .trailer-back img { inset: 0; width: 1080px; height: 1920px; }
+    .trailer-stage .trailer-page > div { position: absolute; }
+    .trailer-stage .trailer-glass { box-sizing: border-box; border: 9px solid #F0C860; border-radius: 53px; overflow: hidden; background: #0C0C10; box-shadow: 0 14px 32px rgba(0, 0, 0, .7); }
+    .trailer-glass img { left: 0; width: 920px; height: 1800px; }
+    .trailer-stage .trailer-room { box-sizing: border-box; border: 8px solid #F0C860; border-radius: 46px; background: #14102C; }
+    .trailer-stage .trailer-room-code { position: absolute; left: 0; right: 0; top: 72px; }
+    .trailer-notice { position: absolute; left: 50%; top: 100%; width: max-content; max-width: calc(100vw - 32px); margin: 8px 0 0; transform: translateX(-50%); color: #D8D8D8; font-size: 12px; line-height: 1.3; text-align: center; }
     .trailer-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 26px 8px 6px; border-radius: 0 0 12px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); transition: opacity .3s; }
     .trailer-idle:not(.trailer-paused) .trailer-controls:not(:focus-within) { opacity: 0; }
     .trailer-controls button { flex: none; width: 44px; height: 44px; padding: 10px; border: 0; color: #FFFFFF; background: none; cursor: pointer; }
@@ -1576,7 +1588,7 @@
 </script>
   <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="Show Ad">
     <div class="trailer-box" id="trailerBox">
-      <video id="trailerVideo" playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      <video id="trailerVideo" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
       <div class="trailer-clip"><div class="trailer-stage" id="trailerStage" translate="no"></div></div>
       <div class="trailer-spinner" aria-hidden="true"></div>
       <button type="button" class="trailer-close" id="trailerClose" aria-label="Close">&times;</button>
@@ -1585,8 +1597,9 @@
         <input type="range" id="trailerSeek" min="0" max="60" step="0.1" value="0">
         <button type="button" id="trailerMute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="when-sound" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="when-muted" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
+      <p class="trailer-notice" id="trailerNotice" translate="no"></p>
     </div>
   </div>
-  <script src="trailer_player.js?v=1"></script>
+  <script src="trailer_player.js?v=3"></script>
 </body>
 </html>

@@ -1,8 +1,14 @@
 // The "Show Ad" player. The videos have no writing in them: this script draws
 // the words on top, in the language chosen on the page, in step with the video.
 // Texts: videos/text/<language>.json. Positions are in a 1080 x 1920 frame.
+// The sound (narrator and music) is a separate file per language, played beside
+// the muted video: videos/voices/<language>/<game>.m4a. The game screens in the
+// videos are English; in other languages the page's own pictures of the same
+// scenes go over them: videos/screens/<language>/<game>_<scene>.webp.
 (function () {
-  const TEXT_VERSION = '1';
+  const TEXT_VERSION = '3';
+  const PICTURE_VERSION = '1';
+  const VOICE_VERSION = '1';
   const modal = document.getElementById('trailerModal');
   const box = document.getElementById('trailerBox');
   const video = document.getElementById('trailerVideo');
@@ -11,6 +17,9 @@
   const playButton = document.getElementById('trailerPlay');
   const muteButton = document.getElementById('trailerMute');
   const seek = document.getElementById('trailerSeek');
+  const notice = document.getElementById('trailerNotice');
+  const voice = new Audio();
+  voice.preload = 'auto';
   const texts = {};
   let paused = [];
   let opener = null;
@@ -19,6 +28,9 @@
   let parts = [];
   let frame = 0;
   let scrubbing = false;
+  let voiceLanguage = '';
+  let lastSync = 0;
+  let sceneLanguage = 'en';
   let idleTimer = 0;
 
   const clamp = function (x) { return Math.min(Math.max(x, 0), 1); };
@@ -45,6 +57,30 @@
     if (texts[code] && texts[code].games) return [code, texts[code]];
     if (code !== 'en' && texts.en && texts.en.games && texts[code] === null) return ['en', texts.en];
     return null;
+  }
+
+  function loadVoice() {
+    voiceLanguage = language();
+    voice.src = 'videos/voices/' + voiceLanguage + '/' + game + '.m4a?v=' + VOICE_VERSION;
+  }
+
+  function playVoice() {
+    const playing = voice.play();
+    if (playing) playing.catch(function () {});
+  }
+
+  // Keeps the sound with the picture: it waits while the video loads, and
+  // jumps to the video's place after a skip or if the two drift apart.
+  function keepVoiceInStep() {
+    if (voiceLanguage !== language()) loadVoice();
+    const running = !video.paused && !video.seeking && video.readyState > 2 && !scrubbing;
+    if (!running) { if (!voice.paused && video.currentTime > 0) voice.pause(); return; }
+    const now = performance.now();
+    if (voice.readyState > 0 && now - lastSync > 1000 && Math.abs(voice.currentTime - video.currentTime) > (voice.paused ? 0.05 : 0.25)) {
+      lastSync = now;
+      voice.currentTime = video.currentTime;
+    }
+    if (voice.paused && !voice.ended) playVoice();
   }
 
   // Card suits: drawn as text (never emoji), with the rank kept beside the suit.
@@ -115,6 +151,85 @@
     });
   }
 
+  const pictures = {};
+  function picture(url) {
+    if (!pictures[url]) { pictures[url] = new Image(); pictures[url].src = url + '?v=' + PICTURE_VERSION; }
+    return pictures[url];
+  }
+  const isReady = function (image) { return image.complete && image.naturalWidth > 0; };
+  function screenPicture(scene) { return picture('videos/screens/' + sceneLanguage + '/' + game + '_' + scene + '.webp'); }
+  function loadPictures() {
+    sceneLanguage = language();
+    if (sceneLanguage === 'en') return;
+    ['during', 'showdown'].forEach(screenPicture);
+  }
+
+  // A phone showing one of the game's screens, exactly over the one in the
+  // video. Hidden (the video's own shows) until its picture is here.
+  function phone(scene, width, move) {
+    const element = add(stage, 'trailer-phone');
+    const image = screenPicture(scene).cloneNode();
+    element.append(image);
+    place(element, 540 - 332, 960 - 638, 664, 1276);
+    parts.push(function (time) {
+      const at = move(time);
+      image.style.transform = 'scale(' + (1 + 0.004 * time) + ')';
+      show(element, isReady(image) ? (at.opacity === undefined ? 1 : at.opacity) : 0, 'translate(' + (at.x - 540) + 'px,' + (at.y - 960) + 'px) rotate(' + (at.turn || 0) + 'deg) scale(' + width / 754 + ')');
+    });
+    return image;
+  }
+
+  // A scene drawn completely by the page: background, then what is added to it.
+  function pageScene(app, needed) {
+    const back = add(stage, 'trailer-back');
+    place(back, 0, 0, 1080, 1920);
+    const image = picture('videos/art/back_' + app + '.webp').cloneNode();
+    back.append(image);
+    const ready = function () { return isReady(image) && needed.every(isReady); };
+    const group = add(stage, 'trailer-page');
+    place(group, 0, 0, 1080, 1920);
+    parts.push(function () { back.style.visibility = group.style.visibility = ready() ? 'visible' : 'hidden'; });
+    return group;
+  }
+
+  function max(group, app, x, height) {
+    const adult = app === 'casino';
+    const image = picture('videos/art/max_' + (adult ? 'adult' : 'kid') + '.webp').cloneNode();
+    const width = height * (adult ? 682 / 997 : 748 / 900);
+    image.className = 'trailer-max';
+    group.append(image);
+    place(image, x - width / 2, 1890 - height, width, height);
+    parts.push(function (time) { show(image, ease(time / 0.4), 'translateY(' + 6 * Math.sin(time * 4) + 'px)'); });
+  }
+
+  function robotScene(item, x, height) {
+    const group = pageScene(item.app, [screenPicture('showdown'), picture('videos/art/max_' + (item.app === 'casino' ? 'adult' : 'kid') + '.webp')]);
+    phone('showdown', 754, function (time) { return { x: x, y: 1296 + (1 - ease(time / 0.35)) * 900 }; });
+    group.append(stage.lastElementChild);
+    max(group, item.app, item.app === 'casino' || x < 540 ? 830 : 850, height);
+  }
+
+  function glassScene(item) {
+    const group = pageScene(item.app, [screenPicture('during'), screenPicture('glass'), picture('videos/art/detective.webp')]);
+    const card = add(group, 'trailer-glass');
+    place(card, 71, 668, 938, 1024);
+    const looks = ['during', 'glass'].map(function (scene) {
+      const image = screenPicture(scene).cloneNode();
+      card.append(image);
+      image.style.top = -item.y0 * 920 / 640 + 'px';
+      return image;
+    });
+    const badge = picture('videos/art/detective.webp').cloneNode();
+    badge.className = 'trailer-max';
+    group.append(badge);
+    place(badge, 880 - 238, (item.low ? 1690 : 790) - 238, 476, 476);
+    parts.push(function (time) {
+      show(card, 1, 'translateY(' + (1 - ease(time / 0.35)) * 900 + 'px)');
+      looks[1].style.opacity = clamp((time - 1.2) / 0.4);
+      show(badge, time > 0.5 ? 1 : 0, 'scale(' + Math.max(0.02, back((time - 0.5) / 0.35)) + ')');
+    });
+  }
+
   const scenes = [
     [0, function (words, item) {
       const hook = add(stage, 'trailer-heads trailer-middle');
@@ -134,8 +249,14 @@
         show(row, ease((time - 0.7) / 0.15), 'scale(' + Math.max(0.02, back((time - 0.7) / 0.35)) + ')');
       });
     }],
-    [6, function (words, item) { heads(item.lines[1], item.lines[2], 650); }],
-    [12, function (words, item) { heads(item.lines[3], item.lines[4], 650); }],
+    [6, function (words, item) {
+      if (sceneLanguage !== 'en') phone('during', 754, function (time) { return { x: 540, y: 1296 + (1 - ease(time / 0.35)) * 900 }; });
+      heads(item.lines[1], item.lines[2], 650);
+    }],
+    [12, function (words, item) {
+      if (sceneLanguage !== 'en') phone('showdown', 754, function () { return { x: 540, y: 1296 }; });
+      heads(item.lines[3], item.lines[4], 650);
+    }],
     [18, function (words, item) {
       heads(words[0], words[1], 672);
       const adult = item.app === 'casino';
@@ -155,7 +276,28 @@
       });
     }],
     [26, function (words, item, key) {
-      if (key === 'mahjong_solitaire') { heads(words[11], words[12], 650); return; }
+      if (key === 'mahjong_solitaire') {
+        if (sceneLanguage !== 'en') robotScene(item, 540, 600);
+        heads(words[11], words[12], 650);
+        return;
+      }
+      if (sceneLanguage !== 'en') {
+        const spread = function (time) { return 250 * back((time - 0.1) / 0.5); };
+        const left = phone('during', 560, function (time) { return { x: 540 - spread(time), y: 1330, turn: -9, opacity: ease(time / 0.3) }; });
+        const right = phone('showdown', 560, function (time) { return { x: 540 + spread(time), y: 1330, turn: 9, opacity: ease(time / 0.3) }; });
+        const middle = phone('during', 600, function (time) { return { x: 540, y: 1360 + (1 - ease(time / 0.35)) * 900 }; });
+        // The room code sits on top of the phones, so it is drawn again too.
+        const card = add(stage, 'trailer-room');
+        place(card, 260, 1025, 560, 210);
+        const code = add(card, 'trailer-room-code');
+        const letters = add(code, 'trailer-title trailer-gold', 'K7M2QX');
+        letters.style.fontSize = '100px';
+        parts.push(function (time) {
+          const typed = 'K7M2QX'.slice(0, Math.max(1, Math.min(6, Math.floor((time - 1) * 9) + 1)));
+          if (letters.dataset.text !== typed) { letters.textContent = typed; letters.dataset.text = typed; }
+          show(card, time > 1 && [left, right, middle].every(isReady) ? 1 : 0, 'scale(' + Math.max(0.02, back((time - 1) / 0.35)) + ')');
+        });
+      }
       heads(words[2], words[3], 800);
       const plate = add(stage, 'trailer-heads trailer-middle');
       place(plate, 270, 1040, 540, 72);
@@ -166,6 +308,10 @@
     }],
     [34, function (words) { heads(words[4], words[5], 602); }],
     [42, function (words, item) {
+      if (sceneLanguage !== 'en') {
+        if (item.feature === 'robots') robotScene(item, 450, item.app === 'casino' ? 760 : 640);
+        else glassScene(item);
+      }
       if (item.feature === 'robots') heads(words[9], words[10], 650);
       else heads(words[6], words[item.feature === 'glass-piece' ? 8 : 7], 662);
     }],
@@ -212,12 +358,15 @@
       stage.textContent = '';
       if (found) {
         stage.lang = found[0].replace('_', '-');
+        sceneLanguage = found[0];
         stage.classList.toggle('trailer-casino', found[1].games[game].app === 'casino');
         scenes[index][1](found[1].common, found[1].games[game], game);
         playButton.dataset.play = found[1].ui[0];
         playButton.dataset.pause = found[1].ui[1];
         muteButton.setAttribute('aria-label', found[1].ui[2]);
         seek.setAttribute('aria-label', found[1].ui[3]);
+        notice.textContent = found[1].notice;
+        notice.lang = stage.lang;
       }
     }
     const inScene = time - scenes[index][0];
@@ -231,6 +380,7 @@
   function loop() {
     if (modal.hidden) return;
     draw();
+    keepVoiceInStep();
     frame = requestAnimationFrame(loop);
   }
 
@@ -241,7 +391,7 @@
   }
 
   function togglePlay() {
-    if (video.paused) { const p = video.play(); if (p) p.catch(function () {}); } else video.pause();
+    if (video.paused) { playVoice(); const p = video.play(); if (p) p.catch(function () {}); } else video.pause();
     wake();
   }
 
@@ -256,7 +406,12 @@
     shown = '';
     seek.value = 0;
     box.classList.add('trailer-waiting');
-    // Started here, inside the tap, so phones let it play with sound.
+    // Started here, inside the tap, so phones let them play with sound.
+    video.muted = true;
+    loadVoice();
+    loadPictures();
+    lastSync = 0;
+    playVoice();
     const playing = video.play();
     if (playing) playing.catch(function () {});
     resize();
@@ -273,6 +428,10 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
+    voice.pause();
+    voice.removeAttribute('src');
+    voice.load();
+    notice.textContent = '';
     modal.hidden = true;
     stage.textContent = '';
     parts = [];
@@ -291,11 +450,11 @@
   closeButton.addEventListener('click', closeTrailer);
   playButton.addEventListener('click', togglePlay);
   video.addEventListener('click', togglePlay);
-  muteButton.addEventListener('click', function () { video.muted = !video.muted; wake(); });
+  muteButton.addEventListener('click', function () { voice.muted = !voice.muted; wake(); });
   seek.addEventListener('input', function () { scrubbing = true; video.currentTime = Number(seek.value); wake(); });
   seek.addEventListener('change', function () { video.currentTime = Number(seek.value); scrubbing = false; });
-  ['play', 'pause'].forEach(function (name) { video.addEventListener(name, function () { box.classList.toggle('trailer-paused', video.paused); wake(); }); });
-  video.addEventListener('volumechange', function () { box.classList.toggle('trailer-muted', video.muted); });
+  ['play', 'pause'].forEach(function (name) { video.addEventListener(name, function () { box.classList.toggle('trailer-paused', video.paused); if (video.paused) voice.pause(); wake(); }); });
+  voice.addEventListener('volumechange', function () { box.classList.toggle('trailer-muted', voice.muted); });
   video.addEventListener('waiting', function () { box.classList.add('trailer-waiting'); });
   ['playing', 'canplay', 'seeked', 'error'].forEach(function (name) { video.addEventListener(name, function () { box.classList.remove('trailer-waiting'); }); });
   video.addEventListener('ended', closeTrailer);
