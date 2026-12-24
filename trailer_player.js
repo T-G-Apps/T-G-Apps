@@ -8,7 +8,7 @@
 (function () {
   const TEXT_VERSION = '3';
   const PICTURE_VERSION = '3';
-  const VOICE_VERSION = '1';
+  const VOICE_VERSION = '2';
   const modal = document.getElementById('trailerModal');
   const box = document.getElementById('trailerBox');
   const video = document.getElementById('trailerVideo');
