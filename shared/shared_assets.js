@@ -31,6 +31,18 @@
     return originalFetch.call(this, input, init);
   };
 
+  // The Canasta robot runs in a worker (cardai/assets/canasta), which finds its
+  // own files beside itself.
+  var OriginalWorker = window.Worker;
+  if (OriginalWorker) {
+    window.Worker = new Proxy(OriginalWorker, {
+      construct: function (target, args) {
+        var redirected = sharedUrl(args[0]);
+        return Reflect.construct(target, redirected ? [redirected].concat(args.slice(1)) : args);
+      }
+    });
+  }
+
   // Music and sound effects play through <audio> elements.
   var srcProperty = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
   Object.defineProperty(HTMLMediaElement.prototype, 'src', {
